@@ -23,7 +23,54 @@ app.post("/api/students", async (req, res) => {
     });
   }
 });
+// PUT: Cập nhật sinh viên
+app.put("/api/students/:id", async (req, res) => {
+  try {
+    const updatedStudent = await Student.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
 
+    if (!updatedStudent) {
+      return res.status(404).json({
+        message: "Không tìm thấy sinh viên"
+      });
+    }
+
+    res.json(updatedStudent);
+  } catch (error) {
+    res.status(400).json({
+      message: "Không thể cập nhật sinh viên",
+      error: error.message
+    });
+  }
+});
+
+// DELETE: Xóa sinh viên
+app.delete("/api/students/:id", async (req, res) => {
+  try {
+    const deletedStudent = await Student.findByIdAndDelete(
+      req.params.id
+    );
+
+    if (!deletedStudent) {
+      return res.status(404).json({
+        message: "Không tìm thấy sinh viên"
+      });
+    }
+
+    res.json({
+      message: "Xóa sinh viên thành công",
+      student: deletedStudent
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: "Không thể xóa sinh viên",
+      error: error.message
+    });
+  }
+});
 // GET: Lấy danh sách sinh viên
 app.get("/api/students", async (req, res) => {
   try {
